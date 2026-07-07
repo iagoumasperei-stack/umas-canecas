@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umãs Canecas — Sua criatividade em cada caneca</title>
+<meta name="description" content="Canecas personalizadas para presentes, empresas, eventos e momentos especiais. Monte a sua do jeito que quiser.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== LOADER ===================== -->
+<div class="loader" id="loader">
+  <div class="loader-mug">
+    <svg viewBox="0 0 120 120" width="70" height="70">
+      <path d="M20 30 h55 v55 a15 15 0 0 1 -15 15 h-25 a15 15 0 0 1 -15 -15 z" fill="none" stroke="#FF7A00" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M75 42 h12 a13 13 0 0 1 0 26 h-12" fill="none" stroke="#FF7A00" stroke-width="6"/>
+      <path class="loader-steam s1" d="M35 22 q5 -8 0 -16" fill="none" stroke="#FF7A00" stroke-width="4" stroke-linecap="round"/>
+      <path class="loader-steam s2" d="M50 22 q5 -8 0 -16" fill="none" stroke="#FF7A00" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <p>Umãs Canecas</p>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#home" class="logo">☕ <span>Umãs Canecas</span></a>
+
+    <nav class="nav" id="mainNav">
+      <ul>
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
+        <li><a href="#categorias" class="nav-link">Categorias</a></li>
+        <li><a href="#personalizadas" class="nav-link">Personalizadas</a></li>
+        <li><a href="#sobre" class="nav-link">Sobre</a></li>
+        <li><a href="#contato" class="nav-link">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="favBtn" aria-label="Favoritos">
+        <i class="fa-solid fa-heart"></i>
+        <span class="badge" id="favCount">0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Carrinho">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+      <a href="#catalogo" class="btn btn-primary btn-order">Fazer Pedido</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <canvas class="hero-particles" id="particles"></canvas>
+
+  <div class="hero-content container">
+    <p class="hero-eyebrow reveal">FEITAS À MÃO, PENSADAS PRA VOCÊ</p>
+    <h1 class="hero-title">
+      <span class="reveal" style="color: aliceblue;">Sua criatividade</span>
+      <span class="reveal" style="color: aliceblue;">em cada <em>caneca</em>.</span>
+    </h1>
+    <p class="hero-subtitle reveal">Canecas personalizadas para presentes, empresas, eventos e momentos especiais.</p>
+    <div class="hero-buttons reveal">
+      <a href="#catalogo" class="btn btn-primary btn-ripple">Ver Catálogo</a>
+      <a href="#personalizadas" class="btn btn-outline btn-ripple">Fazer Personalização</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span></span>
+    <p>role para explorar</p>
+  </div>
+</section>
+
+<!-- ===================== SEARCH ===================== -->
+<section class="search-section">
+  <div class="container">
+    <div class="search-box reveal-scroll">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="searchInput" placeholder="Busque por nome, tema ou categoria...">
+      <button class="btn btn-primary" id="searchBtn">Buscar</button>
+    </div>
+    <p class="search-result-count" id="searchCount"></p>
+  </div>
+</section>
+
+<!-- ===================== CATEGORIAS ===================== -->
+<section class="categories" id="categorias">
+  <div class="container">
+    <div class="section-head reveal-scroll">
+      <p class="eyebrow">Explore por tema</p>
+      <h2>Categorias</h2>
+      <p class="section-sub">Encontre a caneca perfeita para cada ocasião</p>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== CATÁLOGO ===================== -->
+<section class="catalog" id="catalogo">
+  <div class="container">
+    <div class="section-head reveal-scroll">
+      <p class="eyebrow">Nossa coleção</p>
+      <h2>Catálogo</h2>
+      <p class="section-sub"><span id="productCounter">0</span> canecas esperando por você</p>
+    </div>
+
+    <div class="catalog-filters" id="catalogFilters">
+      <button class="filter-chip active" data-filter="todas">Todas</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="catalog-empty" id="catalogEmpty" hidden>
+      <i class="fa-solid fa-mug-hot"></i>
+      <p>Nenhuma caneca encontrada. Tente outra busca.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MONTE SUA CANECA ===================== -->
+<section class="customizer" id="personalizadas">
+  <div class="container">
+    <div class="section-head reveal-scroll light">
+      <p class="eyebrow">Edição única</p>
+      <h2>Monte a sua Caneca</h2>
+      <p class="section-sub">Veja sua ideia ganhar forma em tempo real</p>
+    </div>
+
+    <div class="customizer-grid">
+      <div class="customizer-preview reveal-scroll">
+        <div class="mug-stage" id="mugStage">
+          <svg viewBox="0 0 300 300" id="mugSvg" class="mug-svg">
+            <defs>
+              <clipPath id="mugClip">
+                <path d="M70 60 h130 v150 a35 35 0 0 1 -35 35 h-60 a35 35 0 0 1 -35 -35 z"/>
+              </clipPath>
+            </defs>
+            <ellipse cx="135" cy="255" rx="90" ry="14" fill="#000" opacity="0.08"/>
+            <path id="mugBody" d="M70 60 h130 v150 a35 35 0 0 1 -35 35 h-60 a35 35 0 0 1 -35 -35 z" fill="#FFFFFF" stroke="#222" stroke-width="3"/>
+            <path id="mugHandle" d="M200 100 h18 a30 30 0 0 1 0 60 h-18" fill="none" stroke="#222" stroke-width="10"/>
+            <g clip-path="url(#mugClip)">
+              <rect id="mugGlitter" x="70" y="60" width="130" height="150" fill="url(#glitterPattern)" opacity="0"/>
+              <text id="mugText" x="135" y="150" text-anchor="middle" font-family="Poppins" font-size="20" font-weight="700" fill="#111">Seu texto</text>
+            </g>
+            <path d="M70 60 h130" stroke="#222" stroke-width="3" fill="none"/>
+            <defs>
+              <pattern id="glitterPattern" width="10" height="10" patternUnits="userSpaceOnUse">
+                <rect width="10" height="10" fill="#FF7A00"/>
+                <circle cx="2" cy="2" r="1" fill="#fff"/>
+                <circle cx="7" cy="6" r="1" fill="#fff"/>
+              </pattern>
+            </defs>
+          </svg>
+          <div class="mug-steam"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="customizer-controls reveal-scroll">
+        <div class="control-group">
+          <label>Tipo de caneca</label>
+          <div class="chip-group" id="mugTypeGroup">
+            <button class="chip active" data-type="branca">Branca</button>
+            <button class="chip" data-type="magica">Mágica</button>
+            <button class="chip" data-type="colorida">Colorida</button>
+            <button class="chip" data-type="glitter">Glitter</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="mugColorWrap">
+          <label>Cor da caneca</label>
+          <div class="color-group" id="mugColorGroup">
+            <button class="color-dot active" data-color="#FFFFFF" style="background:#FFFFFF" aria-label="Branco"></button>
+            <button class="color-dot" data-color="#111111" style="background:#111111" aria-label="Preto"></button>
+            <button class="color-dot" data-color="#FF7A00" style="background:#FF7A00" aria-label="Laranja"></button>
+            <button class="color-dot" data-color="#2E86AB" style="background:#2E86AB" aria-label="Azul"></button>
+            <button class="color-dot" data-color="#5B8C5A" style="background:#5B8C5A" aria-label="Verde"></button>
+            <button class="color-dot" data-color="#C94277" style="background:#C94277" aria-label="Rosa"></button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="mugTextInput">Texto personalizado</label>
+          <input type="text" id="mugTextInput" maxlength="20" placeholder="Ex: Café & Código">
+        </div>
+
+        <div class="control-group">
+          <label for="mugFontSelect">Fonte</label>
+          <select id="mugFontSelect">
+            <option value="Poppins" selected>Poppins</option>
+            <option value="Montserrat">Montserrat</option>
+            <option value="Georgia">Clássica</option>
+            <option value="Courier New">Máquina de escrever</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>Cor da fonte</label>
+          <div class="color-group" id="mugFontColorGroup">
+            <button class="color-dot active" data-color="#111111" style="background:#111111" aria-label="Preto"></button>
+            <button class="color-dot" data-color="#FFFFFF" style="background:#FFFFFF; border:1px solid #ddd" aria-label="Branco"></button>
+            <button class="color-dot" data-color="#FF7A00" style="background:#FF7A00" aria-label="Laranja"></button>
+          </div>
+        </div>
+
+        <div class="customizer-price">
+          <span>Preço estimado</span>
+          <strong id="mugPrice">R$ 39,90</strong>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-ripple" id="addCustomToCart">
+          <i class="fa-solid fa-cart-plus"></i> Adicionar ao Carrinho
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEPOIMENTOS ===================== -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head reveal-scroll">
+      <p class="eyebrow">Quem já comprou</p>
+      <h2>Depoimentos</h2>
+    </div>
+    <div class="testimonial-slider" id="testimonialSlider">
+      <div class="testimonial-track" id="testimonialTrack"></div>
+    </div>
+    <div class="testimonial-dots" id="testimonialDots"></div>
+  </div>
+</section>
+
+<!-- ===================== GALERIA INSTAGRAM ===================== -->
+<section class="instagram">
+  <div class="container">
+    <div class="section-head reveal-scroll">
+      <p class="eyebrow">@umas.canecas</p>
+      <h2>Galeria</h2>
+    </div>
+    <div class="insta-grid" id="instaGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== SOBRE ===================== -->
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-visual reveal-scroll">
+      <div class="about-mug-deco">
+        <i class="fa-solid fa-mug-saucer"></i>
+      </div>
+    </div>
+    <div class="about-text reveal-scroll">
+      <p class="eyebrow">Nossa história</p>
+      <h2>Feita de histórias, uma caneca de cada vez</h2>
+      <p>A Umãs Canecas nasceu de uma ideia simples: transformar objetos do dia a dia em pequenos pedaços de identidade. Começamos numa oficina pequena, testando cores e texturas, até perceber que cada pedido carregava uma história — um aniversário, uma formatura, uma marca que estava nascendo.</p>
+      <p>Hoje produzimos canecas para pessoas, casais, times e empresas que quiseram um detalhe a mais no café da manhã.</p>
+
+      <div class="about-values">
+        <div class="value-card">
+          <i class="fa-solid fa-bullseye"></i>
+          <h3>Missão</h3>
+          <p>Transformar ideias simples em produtos que contam histórias reais.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-gem"></i>
+          <h3>Valores</h3>
+          <p>Qualidade artesanal, atenção aos detalhes e respeito ao prazo combinado.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-seedling"></i>
+          <h3>Visão</h3>
+          <p>Ser a primeira lembrança de quem pensa em presentes personalizados.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="faq">
+  <div class="container">
+    <div class="section-head reveal-scroll">
+      <p class="eyebrow">Dúvidas comuns</p>
+      <h2>Perguntas Frequentes</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ===================== CONTATO ===================== -->
+<section class="contact" id="contato">
+  <div class="container contact-grid">
+    <div class="contact-info reveal-scroll">
+      <p class="eyebrow">Fale com a gente</p>
+      <h2>Contato</h2>
+      <p class="section-sub">Tire suas dúvidas ou peça um orçamento personalizado.</p>
+
+      <ul class="contact-list">
+        <li><i class="fa-solid fa-phone"></i> (87) 98174-0587</li>
+        <li><i class="fa-brands fa-whatsapp"></i> Fale pelo WhatsApp</li>
+        <li><i class="fa-brands fa-instagram"></i> @umas.canecas</li>
+        <li><i class="fa-brands fa-facebook"></i> /umascanecas</li>
+        <li><i class="fa-solid fa-location-dot"></i> Salgueiro, PE — Brasil</li>
+      </ul>
+
+      <div class="fake-map">
+        <div class="fake-map-pin"><i class="fa-solid fa-location-dot"></i></div>
+      </div>
+    </div>
+
+    <form class="contact-form reveal-scroll" id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="cName">Nome</label>
+        <input type="text" id="cName" name="cName">
+        <span class="form-error" id="errName"></span>
+      </div>
+      <div class="form-group">
+        <label for="cEmail">E-mail</label>
+        <input type="email" id="cEmail" name="cEmail">
+        <span class="form-error" id="errEmail"></span>
+      </div>
+      <div class="form-group">
+        <label for="cPhone">Telefone</label>
+        <input type="text" id="cPhone" name="cPhone">
+        <span class="form-error" id="errPhone"></span>
+      </div>
+      <div class="form-group">
+        <label for="cMsg">Mensagem</label>
+        <textarea id="cMsg" name="cMsg" rows="4"></textarea>
+        <span class="form-error" id="errMsg"></span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-ripple">Enviar Mensagem</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="logo">☕ <span>Umãs Canecas</span></a>
+      <p>Sua criatividade em cada caneca.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <h4>Navegação</h4>
+      <a href="#home">Home</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#personalizadas">Personalizadas</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>Ajuda</h4>
+      <a href="#">Trocas e devoluções</a>
+      <a href="#">Prazo de entrega</a>
+      <a href="#">Formas de pagamento</a>
+      <a href="#">Perguntas frequentes</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Umãs Canecas. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- ===================== CARRINHO LATERAL ===================== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3><i class="fa-solid fa-bag-shopping"></i> Seu Carrinho</h3>
+    <button class="close-btn" id="closeCart" aria-label="Fechar carrinho">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-empty" id="cartEmptyMsg">
+    <i class="fa-solid fa-mug-hot"></i>
+    <p>Seu carrinho está vazio.</p>
+  </div>
+  <div class="cart-summary">
+    <div class="cart-row"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
+    <div class="cart-row"><span>Frete</span><strong id="cartShipping">R$ 0,00</strong></div>
+    <div class="cart-row total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+    <button class="btn btn-primary btn-block btn-ripple" id="checkoutBtn">Finalizar Pedido</button>
+  </div>
+</aside>
+
+<!-- ===================== FAVORITOS DRAWER ===================== -->
+<div class="fav-overlay" id="favOverlay"></div>
+<aside class="fav-drawer" id="favDrawer">
+  <div class="cart-header">
+    <h3><i class="fa-solid fa-heart"></i> Favoritos</h3>
+    <button class="close-btn" id="closeFav" aria-label="Fechar favoritos">&times;</button>
+  </div>
+  <div class="fav-items" id="favItems"></div>
+  <div class="cart-empty" id="favEmptyMsg">
+    <i class="fa-solid fa-heart-crack"></i>
+    <p>Você ainda não favoritou nenhuma caneca.</p>
+  </div>
+</aside>
+
+<!-- ===================== MODAL PRODUTO ===================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="productModal">
+    <button class="close-btn" id="closeModal" aria-label="Fechar">&times;</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===================== BOTÃO TOPO ===================== -->
+<button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ===================== MENU MOBILE OVERLAY ===================== -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init({
+    publicKey: "qZ-k5xee118EZCrFK"
+});
+</script>
+</body>
+</html>
