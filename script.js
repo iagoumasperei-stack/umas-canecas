@@ -129,7 +129,11 @@ async function enviarPedido(nome, email, telefone, observacoes) {
         `${item.quantity}x ${item.name} - ${formatBRL(item.price * item.quantity)}`
     ).join("\n");
 
-    const total = formatBRL(cartTotal());
+    const total = formatBRL(
+    state.cart.reduce((soma, item) => {
+        return soma + item.price * item.quantity;
+    }, 0)
+);
 
     const mensagem = `
 Cliente: ${nome}
@@ -651,6 +655,9 @@ document.getElementById('checkoutBtn').addEventListener('click', async () => {
     } catch (erro) {
 
         console.error(erro);
+        console.error("Erro completo:", erro);
+
+         alert(JSON.stringify(erro));
 
         showToast("Erro ao enviar pedido.", "fa-circle-xmark");
 
